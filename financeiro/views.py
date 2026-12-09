@@ -1157,3 +1157,6 @@ def remover_membro_view(request, familiar_id, vinculo_id):
         messages.success(request, f"{nome_membro} foi removido(a) do grupo familiar.")
 
     return redirect('dashboard', familiar_id=familiar.id)
+
+def health_check(request):
+    return HttpResponse("OK", content_type="text/plain", status=200)
