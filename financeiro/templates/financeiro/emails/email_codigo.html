@@ -2,41 +2,71 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f3f4f6; margin: 0; padding: 20px; color: #1f2937; }
-        .container { max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 32px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); }
-        .header { text-align: center; margin-bottom: 24px; }
-        .logo-title { font-size: 20px; font-weight: 700; color: #2563eb; }
-        .content { font-size: 15px; line-height: 1.6; color: #4b5563; }
-        .code-box { background: #eff6ff; border: 2px dashed #93c5fd; border-radius: 8px; padding: 18px; text-align: center; margin: 28px 0; }
-        .code { font-family: monospace; font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #1e40af; }
-        .footer { font-size: 12px; color: #9ca3af; text-align: center; margin-top: 30px; border-top: 1px solid #e5e7eb; padding-top: 16px; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código de Verificação - Controle Financeiro</title>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <div class="logo-title">🛡️ Gestão Financeira Familiar</div>
-            <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 31L32 15L42 24' stroke='%236366f1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 27L32 34L48 19M48 19H39M48 19V28' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='18' y='43' width='6' height='9' rx='1.5' fill='%236366f1'/%3E%3Crect x='29' y='39' width='6' height='13' rx='1.5' fill='%2310b981'/%3E%3Crect x='40' y='34' width='6' height='18' rx='1.5' fill='%236366f1'/%3E%3C/svg%3E">
-            
-        </div>
-        <div class="content">
-            <p>Olá, <strong>{{ usuario.get_full_name|default:usuario.username }}</strong>!</p>
-            {% if finalidade == 'CADASTRO' %}
-                <p>Recebemos o seu registo na plataforma. Para ativar a sua conta com segurança, utilize o código de 6 dígitos abaixo:</p>
-            {% else %}
-                <p>Foi solicitada a alteração do endereço de e-mail associado ao seu perfil. Utilize o código de 6 dígitos abaixo para confirmar:</p>
-            {% endif %}
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 24px 16px; color: #1e293b;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 520px; background-color: #ffffff; border-radius: 20px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);">
+                    
+                    <!-- Cabeçalho com Identidade Opção E -->
+                    <tr>
+                        <td align="center" style="background-color: #0f172a; padding: 28px 24px; border-bottom: 3px solid #4f46e5;">
+                            <div style="display: inline-block; background-color: #1e293b; border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;">
+                                <span style="font-size: 20px; font-weight: 800; color: #818cf8; letter-spacing: -1px;">↗</span>
+                                <span style="font-size: 20px; font-weight: 800; color: #10b981; letter-spacing: -1px;">📈</span>
+                            </div>
+                            <div style="font-size: 19px; font-weight: 700; color: #ffffff; letter-spacing: -0.3px;">
+                                Controle Financeiro
+                            </div>
+                            <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+                                Gestão Financeira Familiar
+                            </div>
+                        </td>
+                    </tr>
 
-            <div class="code-box">
-                <span class="code">{{ codigo }}</span>
-            </div>
+                    <!-- Corpo da Mensagem -->
+                    <tr>
+                        <td style="padding: 32px 28px; font-size: 15px; line-height: 1.6; color: #475569;">
+                            <p style="margin: 0 0 16px 0; color: #1e293b;">
+                                Olá, <strong>{{ usuario.get_full_name|default:usuario.username }}</strong>!
+                            </p>
 
-            <p style="font-size: 13px; color: #6b7280;">Este código expira em <strong>15 minutos</strong>. Se não solicitou este procedimento, ignore esta mensagem com segurança.</p>
-        </div>
-        <div class="footer">
-            Gestão Financeira Familiar &bull; Notificações Automáticas
-        </div>
-    </div>
+                            {% if finalidade == 'CADASTRO' %}
+                                <p style="margin: 0 0 20px 0;">
+                                    Recebemos o seu registo na plataforma. Para ativar a sua conta com segurança, utilize o código de 6 dígitos abaixo:
+                                </p>
+                            {% else %}
+                                <p style="margin: 0 0 20px 0;">
+                                    Foi solicitada a alteração do endereço de e-mail associado ao seu perfil. Utilize o código de 6 dígitos abaixo para confirmar:
+                                </p>
+                            {% endif %}
+
+                            <!-- Caixa de Código -->
+                            <div style="background-color: #eef2ff; border: 2px dashed #818cf8; border-radius: 14px; padding: 20px 16px; text-align: center; margin: 26px 0;">
+                                <span style="font-family: 'Courier New', Courier, monospace; font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #3730a3; display: inline-block; padding-left: 8px;">
+                                    {{ codigo }}
+                                </span>
+                            </div>
+
+                            <p style="font-size: 13px; color: #64748b; margin: 0; background-color: #f8fafc; border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 6px;">
+                                Este código expira em <strong style="color: #0f172a;">15 minutos</strong>. Se não solicitou este procedimento, ignore esta mensagem com segurança.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Rodapé -->
+                    <tr>
+                        <td align="center" style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 18px 24px; font-size: 12px; color: #94a3b8;">
+                            Controle Financeiro &bull; Notificações Automáticas
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>

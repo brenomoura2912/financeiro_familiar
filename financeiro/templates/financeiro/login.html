@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Entrar - Controle Financeiro Familiar</title>
+  <title>Entrar - Controle Financeiro</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 31L32 15L42 24' stroke='%236366f1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 27L32 34L48 19M48 19H39M48 19V28' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='18' y='43' width='6' height='9' rx='1.5' fill='%236366f1'/%3E%3Crect x='29' y='39' width='6' height='13' rx='1.5' fill='%2310b981'/%3E%3Crect x='40' y='34' width='6' height='18' rx='1.5' fill='%236366f1'/%3E%3C/svg%3E">
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,10 +18,10 @@
     }
   </script>
 </head>
-<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col items-center justify-center p-4 transition-colors duration-200">
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans min-h-screen transition-colors duration-200">
 
   {% if messages %}
-    <div class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full">
+    <div class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0">
       {% for message in messages %}
         <div class="flex items-center justify-between p-3.5 rounded-xl shadow-lg border backdrop-blur-md {% if message.tags == 'error' %}bg-rose-50/95 dark:bg-rose-950/90 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200{% else %}bg-emerald-50/95 dark:bg-emerald-950/90 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200{% endif %}">
           <span class="text-xs font-semibold">{{ message }}</span>
@@ -30,75 +30,219 @@
     </div>
   {% endif %}
 
-  <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700/80 p-8 space-y-6">
-    <div class="text-center space-y-2">
-      <div class="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mx-auto text-2xl shadow-inner">
-        🛡️
-      </div>
-      <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100">Controle Financeiro Familiar</h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400">Gestão financeira familiar com transparência e auditoria</p>
-    </div>
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
 
-    <form method="post" class="space-y-4">
-      {% csrf_token %}
-      
-      <div>
-        <label for="id_username" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-          E-mail ou Nome de Usuário:
-        </label>
-        <input type="text" 
-               name="username" 
-               id="id_username" 
-               required 
-               autocomplete="username"
-               placeholder="exemplo@gmail.com ou utilizador" 
-               class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
-      </div>
+    <!-- PAINEL ESQUERDO (5 colunas ~42%): Identidade Visual & Pilares -->
+    <div class="hidden lg:flex lg:col-span-5 flex-col justify-between bg-slate-950 text-white p-10 xl:p-14 relative overflow-hidden border-r border-slate-800/80">
+      <!-- Textura geométrica sutil + iluminação -->
+      <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-35 pointer-events-none"></div>
+      <div class="absolute -top-24 -left-24 w-80 h-80 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-28 -right-20 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div>
-        <div class="flex items-center justify-between mb-1.5">
-          <label for="id_password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-            Senha:
-          </label>
-          <a href="{% url 'esqueci_senha' %}" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline">
-            Esqueceu a senha?
-          </a>
+      <!-- Cabeçalho da Marca em Grande Escala -->
+      <div class="relative z-10 space-y-6">
+        <div class="flex items-center gap-4">
+          <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/90 border border-indigo-500/30 flex items-center justify-center shadow-2xl shadow-indigo-950/60 shrink-0">
+            <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 31L32 13L43 23" stroke="#6366f1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M23 27L32 35L50 18M50 18H40M50 18V28" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="17" y="44" width="6" height="10" rx="1.5" fill="#6366f1"/>
+              <rect x="29" y="39" width="6" height="15" rx="1.5" fill="#10b981"/>
+              <rect x="41" y="33" width="6" height="21" rx="1.5" fill="#6366f1"/>
+            </svg>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 tracking-widest uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Pessoal &amp; Familiar
+            </span>
+            <h2 class="text-2xl xl:text-3xl font-bold tracking-tight text-white mt-0.5 leading-tight">
+              Controle Financeiro
+            </h2>
+          </div>
         </div>
-        <input type="password" 
-               name="password" 
-               id="id_password" 
-               required 
-               autocomplete="current-password"
-               placeholder="••••••••" 
-               class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
+
+        <p class="text-xs xl:text-sm text-slate-400 leading-relaxed">
+          Organize receitas, despesas e tenha controle das suas finanças — seja para o seu planejamento individual ou para o orçamento compartilhado da família.
+        </p>
       </div>
 
-      <button type="submit" 
-              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition shadow-md shadow-indigo-600/20 active:scale-[0.98]">
-        Entrar na Plataforma
-      </button>
-    </form>
+      <!-- Cards dos Pilares -->
+      <div class="relative z-10 space-y-3.5 my-8">
+        <div class="p-4 rounded-2xl bg-slate-900/75 backdrop-blur-sm border border-slate-800/90 hover:border-indigo-500/30 transition flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold text-slate-100">Individual ou Compartilhado</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Controle suas finanças sozinho ou convide familiares com níveis de acesso e histórico completo.</p>
+          </div>
+        </div>
 
-    <div class="text-center pt-2 border-t border-slate-100 dark:border-slate-700/70">
-      <p class="text-xs text-slate-500 dark:text-slate-400">
-        Ainda não tem conta? 
-        <a href="{% url 'cadastro' %}" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-          Registre-se
-        </a>
-      </p>
+        <div class="p-4 rounded-2xl bg-slate-900/75 backdrop-blur-sm border border-slate-800/90 hover:border-emerald-500/30 transition flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold text-slate-100">Gráficos e Exportação PDF / CSV</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Acompanhe indicadores por categoria, balanço mensal e gere extratos prontos para auditoria.</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/75 backdrop-blur-sm border border-slate-800/90 hover:border-indigo-500/30 transition flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold text-slate-100">Segurança e Verificação por E-mail</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Proteção de conta com código de confirmação e trilha transparente de cada alteração.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé -->
+      <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-800/80 pt-4">
+     <!--   <span>Plataforma Web Responsiva</span> -->
+     <!--   <span>Transparência &amp; Auditoria</span> -->
+      </div>
     </div>
-  </div>
 
-  <div class="mt-6">
-    <button type="button" 
-            onclick="alternarTema()" 
-            class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-semibold shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition">
-      <span id="icone-tema">🌙</span>
-      <span id="texto-tema">Modo Escuro</span>
-    </button>
+    <!-- PAINEL DIREITO (7 colunas ~58%): Formulário de Login -->
+    <div class="lg:col-span-7 flex flex-col items-center justify-center p-4 sm:p-8 lg:p-16">
+      <div class="w-full max-w-xl bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700/80 p-8 sm:p-11 space-y-6">
+        
+        <!-- Cabeçalho do Card -->
+        <div class="text-center space-y-2.5">
+          <!-- Logo visível apenas no mobile para evitar duplicidade com o painel esquerdo -->
+          <div class="w-14 h-14 bg-slate-900 dark:bg-slate-950 border border-indigo-500/30 rounded-2xl flex items-center justify-center mx-auto shadow-md lg:hidden">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 31L32 13L43 23" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M23 27L32 35L50 18M50 18H40M50 18V28" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="17" y="44" width="6" height="10" rx="1.5" fill="#6366f1"/>
+              <rect x="29" y="39" width="6" height="15" rx="1.5" fill="#10b981"/>
+              <rect x="41" y="33" width="6" height="21" rx="1.5" fill="#6366f1"/>
+            </svg>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100">
+            Acesse sua conta
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Entre para gerenciar suas finanças pessoais e familiares
+          </p>
+        </div>
+
+        <form method="post" class="space-y-5">
+          {% csrf_token %}
+          
+          <div>
+            <label for="id_username" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              E-mail ou Nome de Usuário:
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+              </span>
+              <input type="text" 
+                     name="username" 
+                     id="id_username" 
+                     required 
+                     autocomplete="username"
+                     placeholder="exemplo@gmail.com ou utilizador" 
+                     class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="id_password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Senha:
+              </label>
+              <a href="{% url 'esqueci_senha' %}" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+                Esqueceu a senha?
+              </a>
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </span>
+              <input type="password" 
+                     name="password" 
+                     id="id_password" 
+                     required 
+                     autocomplete="current-password"
+                     placeholder="••••••••" 
+                     class="w-full pl-10 pr-11 py-3 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm">
+              <button type="button" 
+                      onclick="alternarVisibilidadeSenha()" 
+                      aria-label="Mostrar ou ocultar senha"
+                      class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+                <svg id="olho-aberto" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+                <svg id="olho-fechado" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" 
+                  class="w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-700 hover:to-indigo-600 text-white font-semibold py-3 rounded-xl text-xs sm:text-sm transition shadow-md shadow-indigo-600/25 active:scale-[0.98]">
+            Entrar na Plataforma
+          </button>
+        </form>
+
+        <div class="text-center pt-3 border-t border-slate-100 dark:border-slate-700/70">
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Ainda não tem conta? 
+            <a href="{% url 'cadastro' %}" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              Registre-se
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Botão de Alternância de Tema (Posição original abaixo do card) -->
+      <div class="mt-6">
+        <button type="button" 
+                onclick="alternarTema()" 
+                class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-semibold shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition">
+          <span id="icone-tema">🌙</span>
+          <span id="texto-tema">Modo Escuro</span>
+        </button>
+      </div>
+
+    </div>
+
   </div>
 
   <script>
+    function alternarVisibilidadeSenha() {
+      const input = document.getElementById('id_password');
+      const aberto = document.getElementById('olho-aberto');
+      const fechado = document.getElementById('olho-fechado');
+      if (input.type === 'password') {
+        input.type = 'text';
+        aberto.classList.add('hidden');
+        fechado.classList.remove('hidden');
+      } else {
+        input.type = 'password';
+        aberto.classList.remove('hidden');
+        fechado.classList.add('hidden');
+      }
+    }
+
     function atualizarTemaUI() {
       const isDark = document.documentElement.classList.contains('dark');
       const icone = document.getElementById('icone-tema');

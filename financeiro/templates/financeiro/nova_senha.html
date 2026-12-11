@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Definir Nova Palavra-passe - Gestão Financeira Familiar</title>
+  <title>Definir Nova Palavra-passe - Controle Financeiro</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 31L32 15L42 24' stroke='%236366f1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 27L32 34L48 19M48 19H39M48 19V28' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='18' y='43' width='6' height='9' rx='1.5' fill='%236366f1'/%3E%3Crect x='29' y='39' width='6' height='13' rx='1.5' fill='%2310b981'/%3E%3Crect x='40' y='34' width='6' height='18' rx='1.5' fill='%236366f1'/%3E%3C/svg%3E">
   
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,14 +34,20 @@
     </div>
   {% endif %}
 
-  <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-8 space-y-6">
+  <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-7 sm:p-9 space-y-6">
     
-    <div class="text-center space-y-1.5">
-      <div class="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-2xl mx-auto flex items-center justify-center text-2xl shadow-inner border border-indigo-100 dark:border-indigo-800/50">
-        🔒
+    <div class="text-center space-y-2">
+      <div class="w-14 h-14 bg-slate-900 dark:bg-slate-950 border border-indigo-500/30 rounded-2xl mx-auto flex items-center justify-center shadow-md">
+        <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 31L32 13L43 23" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 27L32 35L50 18M50 18H40M50 18V28" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="17" y="44" width="6" height="10" rx="1.5" fill="#6366f1"/>
+          <rect x="29" y="39" width="6" height="15" rx="1.5" fill="#10b981"/>
+          <rect x="41" y="33" width="6" height="21" rx="1.5" fill="#6366f1"/>
+        </svg>
       </div>
-      <h1 class="text-xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Criar Nova Palavra-passe</h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400">Introduza a sua nova palavra-passe de acesso</p>
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Criar Nova Palavra-passe</h1>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Introduza a sua nova palavra-passe de acesso</p>
     </div>
 
     <form method="POST" class="space-y-4">
@@ -50,17 +56,29 @@
       <div>
         <label for="id_senha" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nova Palavra-passe:</label>
         <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </span>
           <input type="password" 
                  name="senha" 
                  id="id_senha" 
                  required 
                  placeholder="••••••••" 
-                 class="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
+                 class="w-full pl-10 pr-11 py-3 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm">
           <button type="button" 
                   tabindex="-1"
                   onclick="alternarVisibilidadeSenha('id_senha', this)" 
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm focus:outline-none select-none transition">
-            👁️
+                  aria-label="Mostrar ou ocultar nova palavra-passe"
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none select-none transition">
+            <svg data-olho-aberto class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+            <svg data-olho-fechado class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+            </svg>
           </button>
         </div>
       </div>
@@ -68,23 +86,35 @@
       <div>
         <label for="id_confirmar_senha" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Confirmar Nova Palavra-passe:</label>
         <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </span>
           <input type="password" 
                  name="confirmar_senha" 
                  id="id_confirmar_senha" 
                  required 
                  placeholder="••••••••" 
-                 class="w-full pl-3.5 pr-10 py-2.5 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
+                 class="w-full pl-10 pr-11 py-3 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm">
           <button type="button" 
                   tabindex="-1"
                   onclick="alternarVisibilidadeSenha('id_confirmar_senha', this)" 
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm focus:outline-none select-none transition">
-            👁️
+                  aria-label="Mostrar ou ocultar confirmação de palavra-passe"
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none select-none transition">
+            <svg data-olho-aberto class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+            <svg data-olho-fechado class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+            </svg>
           </button>
         </div>
       </div>
 
       <button type="submit" 
-              class="w-full bg-[#4338ca] hover:bg-[#3730a3] text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition shadow-md shadow-indigo-600/20 active:scale-[0.98] mt-2">
+              class="w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-700 hover:to-indigo-600 text-white text-xs sm:text-sm font-semibold py-3 rounded-xl transition shadow-md shadow-indigo-600/25 active:scale-[0.98] mt-2">
         Redefinir Palavra-passe
       </button>
     </form>
@@ -104,12 +134,16 @@
     function alternarVisibilidadeSenha(campoId, botao) {
       const input = document.getElementById(campoId);
       if (!input) return;
+      const olhoAberto = botao.querySelector('[data-olho-aberto]');
+      const olhoFechado = botao.querySelector('[data-olho-fechado]');
       if (input.type === 'password') {
         input.type = 'text';
-        botao.innerText = '🙈';
+        if (olhoAberto) olhoAberto.classList.add('hidden');
+        if (olhoFechado) olhoFechado.classList.remove('hidden');
       } else {
         input.type = 'password';
-        botao.innerText = '👁️';
+        if (olhoAberto) olhoAberto.classList.remove('hidden');
+        if (olhoFechado) olhoFechado.classList.add('hidden');
       }
     }
 

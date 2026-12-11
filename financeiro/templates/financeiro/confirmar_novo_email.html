@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Confirmar Novo E-mail - Gestão Financeira</title>
+  <title>Confirmar Novo E-mail - Controle Financeiro</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 31L32 15L42 24' stroke='%236366f1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 27L32 34L48 19M48 19H39M48 19V28' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='18' y='43' width='6' height='9' rx='1.5' fill='%236366f1'/%3E%3Crect x='29' y='39' width='6' height='13' rx='1.5' fill='%2310b981'/%3E%3Crect x='40' y='34' width='6' height='18' rx='1.5' fill='%236366f1'/%3E%3C/svg%3E">
   
   <script src="https://cdn.tailwindcss.com"></script>
@@ -16,17 +16,23 @@
     }
   </script>
 </head>
-<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex items-center justify-center p-4">
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex items-center justify-center p-4 transition-colors duration-200">
 
-  <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl rounded-2xl max-w-sm w-full p-6 text-center space-y-5">
+  <div class="bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 shadow-xl rounded-3xl max-w-md w-full p-7 sm:p-9 text-center space-y-6">
     
-    <div class="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mx-auto">
-      ✉️
+    <div class="w-14 h-14 bg-slate-900 dark:bg-slate-950 border border-indigo-500/30 rounded-2xl mx-auto flex items-center justify-center shadow-md">
+      <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 31L32 13L43 23" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23 27L32 35L50 18M50 18H40M50 18V28" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="17" y="44" width="6" height="10" rx="1.5" fill="#6366f1"/>
+        <rect x="29" y="39" width="6" height="15" rx="1.5" fill="#10b981"/>
+        <rect x="41" y="33" width="6" height="21" rx="1.5" fill="#6366f1"/>
+      </svg>
     </div>
 
     <div class="space-y-1.5">
-      <h1 class="text-lg font-bold">Confirme seu Novo E-mail</h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Confirme seu Novo E-mail</h1>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
         Enviamos um código de 6 dígitos para:<br>
         <strong class="text-slate-700 dark:text-slate-200 select-all">{{ novo_email }}</strong>
       </p>
@@ -35,7 +41,7 @@
     {% if messages %}
       <div class="space-y-2">
         {% for message in messages %}
-          <div class="p-2.5 text-xs rounded-xl font-medium {% if message.tags == 'error' %}bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900{% else %}bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900{% endif %}">
+          <div class="p-3 text-xs rounded-xl font-medium border {% if message.tags == 'error' %}bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900{% else %}bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900{% endif %}">
             {{ message }}
           </div>
         {% endfor %}
@@ -48,22 +54,24 @@
         <input type="text" 
                name="codigo" 
                maxlength="6" 
+               inputmode="numeric"
+               autocomplete="one-time-code"
                required 
                autofocus
                placeholder="000000" 
-               class="w-full text-center tracking-[0.4em] font-mono text-2xl py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 font-bold">
+               class="w-full text-center tracking-[0.4em] font-mono text-2xl py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/60 text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 font-bold transition shadow-sm">
       </div>
 
-      <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-xs transition shadow-sm active:scale-95">
+      <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-700 hover:to-indigo-600 text-white font-semibold py-3 rounded-xl text-xs sm:text-sm transition shadow-md shadow-indigo-600/25 active:scale-[0.98]">
         Confirmar e Atualizar E-mail
       </button>
     </form>
 
-    <div class="pt-2 border-t dark:border-slate-700 flex flex-col gap-2 text-xs">
+    <div class="pt-3 border-t border-slate-100 dark:border-slate-700/80 flex flex-col gap-2 text-xs">
       <a href="{% url 'reenviar_codigo_novo_email' %}" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">
         Não recebeu? Reenviar código
       </a>
-      <a href="{% url 'perfil' %}" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+      <a href="{% url 'perfil' %}" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
         Cancelar
       </a>
     </div>

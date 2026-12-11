@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ familiar_atual.nome }} - Controle Financeiro</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 31L32 15L42 24' stroke='%236366f1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 27L32 34L48 19M48 19H39M48 19V28' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='18' y='43' width='6' height='9' rx='1.5' fill='%236366f1'/%3E%3Crect x='29' y='39' width='6' height='13' rx='1.5' fill='%2310b981'/%3E%3Crect x='40' y='34' width='6' height='18' rx='1.5' fill='%236366f1'/%3E%3C/svg%3E">
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -60,6 +61,18 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
         </a>
+
+        <!-- Emblema Compacto da Marca -->
+        <div class="w-8 h-8 rounded-xl bg-slate-900/90 border border-white/15 flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 31L32 13L43 23" stroke="#818cf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23 27L32 35L50 18M50 18H40M50 18V28" stroke="#34d399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="17" y="44" width="6" height="10" rx="1.5" fill="#818cf8"/>
+            <rect x="29" y="39" width="6" height="15" rx="1.5" fill="#34d399"/>
+            <rect x="41" y="33" width="6" height="21" rx="1.5" fill="#818cf8"/>
+          </svg>
+        </div>
+
         <div class="flex items-center gap-2 truncate">
           <span class="text-xs sm:text-sm font-bold truncate text-white leading-none">{{ familiar_atual.nome }}</span>
           <span class="text-[9px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full shrink-0 {% if eh_gestor %}bg-emerald-400 text-slate-900 shadow-sm{% else %}bg-indigo-400/30 text-indigo-100 border border-indigo-300/30{% endif %}">
@@ -278,7 +291,7 @@
               <h2 class="text-base font-bold text-slate-800 dark:text-slate-100">Extrato de Movimentações</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400">
                 Mês: <strong>{{ mes_selecionado }}/{{ ano_selecionado }}</strong> 
-                • Exibindo <strong>{{ transacoes|length }}</strong> registro(s)
+- Exibindo <strong>{{ transacoes|length }}</strong> registro(s)
               </p>
             </div>
             {% if filtros_ativos %}

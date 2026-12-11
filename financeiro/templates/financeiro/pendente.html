@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aguardando Aprovação - Gestão Familiar</title>
+  <title>Aguardando Aprovação - Controle Financeiro</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 31L32 15L42 24' stroke='%236366f1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 27L32 34L48 19M48 19H39M48 19V28' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='18' y='43' width='6' height='9' rx='1.5' fill='%236366f1'/%3E%3Crect x='29' y='39' width='6' height='13' rx='1.5' fill='%2310b981'/%3E%3Crect x='40' y='34' width='6' height='18' rx='1.5' fill='%236366f1'/%3E%3C/svg%3E">
   
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,24 +18,34 @@
     }
   </script>
 </head>
-<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex items-center justify-center p-4 transition-colors duration-200">
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex items-center justify-center p-4 transition-colors duration-200">
 
   <button type="button" 
           onclick="alternarTema()" 
           title="Alternar Tema Claro/Escuro"
-          class="fixed top-4 right-4 p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm transition">
+          class="fixed top-4 right-4 p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition">
     <span id="icone-sol" class="hidden text-sm">☀️</span>
     <span id="icone-lua" class="hidden text-sm">🌙</span>
   </button>
 
-  <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-200 dark:border-slate-700 text-center space-y-5">
-    <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-3xl mx-auto shadow-inner">
-      ⏳
+  <div class="bg-white dark:bg-slate-800 p-7 sm:p-9 rounded-3xl shadow-xl w-full max-w-md border border-slate-200/80 dark:border-slate-700/80 text-center space-y-6">
+    
+    <div class="relative w-14 h-14 bg-slate-900 dark:bg-slate-950 border border-indigo-500/30 rounded-2xl mx-auto flex items-center justify-center shadow-md">
+      <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 31L32 13L43 23" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M23 27L32 35L50 18M50 18H40M50 18V28" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="17" y="44" width="6" height="10" rx="1.5" fill="#6366f1"/>
+        <rect x="29" y="39" width="6" height="15" rx="1.5" fill="#10b981"/>
+        <rect x="41" y="33" width="6" height="21" rx="1.5" fill="#6366f1"/>
+      </svg>
+      <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-950 border-2 border-white dark:border-slate-800 flex items-center justify-center text-xs shadow-sm">
+        ⏳
+      </span>
     </div>
 
     <div class="space-y-2">
-      <h1 class="text-xl font-bold text-slate-800 dark:text-slate-100">Solicitação Enviada!</h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Solicitação Enviada!</h1>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
         O seu pedido para ingressar no perfil familiar de 
         <strong class="text-slate-700 dark:text-slate-200">{{ vinculo.familiar.nome }}</strong> foi enviado com sucesso.
       </p>
@@ -45,11 +55,11 @@
       Aguarde o Gestor da família autorizar o seu acesso através do painel.
     </div>
 
-    <div class="pt-2 flex flex-col gap-2">
-      <button onclick="window.location.reload()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-xs transition shadow-sm">
+    <div class="pt-2 flex flex-col gap-2.5">
+      <button onclick="window.location.reload()" class="w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-700 hover:to-indigo-600 text-white font-semibold py-3 rounded-xl text-xs sm:text-sm transition shadow-md shadow-indigo-600/25 active:scale-[0.98]">
         Verificar se já fui aprovado
       </button>
-      <a href="{% url 'logout' %}" class="text-xs text-slate-400 dark:text-slate-500 hover:underline">
+      <a href="{% url 'logout' %}" class="text-xs text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 hover:underline transition">
         Sair da conta
       </a>
     </div>

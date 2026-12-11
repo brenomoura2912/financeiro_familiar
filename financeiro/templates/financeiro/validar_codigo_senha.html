@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Validar Código - Gestão Financeira Familiar</title>
+  <title>Validar Código - Controle Financeiro</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 31L32 15L42 24' stroke='%236366f1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M24 27L32 34L48 19M48 19H39M48 19V28' stroke='%2310b981' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='18' y='43' width='6' height='9' rx='1.5' fill='%236366f1'/%3E%3Crect x='29' y='39' width='6' height='13' rx='1.5' fill='%2310b981'/%3E%3Crect x='40' y='34' width='6' height='18' rx='1.5' fill='%236366f1'/%3E%3C/svg%3E">
   
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,14 +34,20 @@
     </div>
   {% endif %}
 
-  <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-8 space-y-6">
+  <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-7 sm:p-9 space-y-6">
     
-    <div class="text-center space-y-1.5">
-      <div class="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-2xl mx-auto flex items-center justify-center text-2xl shadow-inner border border-indigo-100 dark:border-indigo-800/50">
-        📩
+    <div class="text-center space-y-2">
+      <div class="w-14 h-14 bg-slate-900 dark:bg-slate-950 border border-indigo-500/30 rounded-2xl mx-auto flex items-center justify-center shadow-md">
+        <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 31L32 13L43 23" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 27L32 35L50 18M50 18H40M50 18V28" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="17" y="44" width="6" height="10" rx="1.5" fill="#6366f1"/>
+          <rect x="29" y="39" width="6" height="15" rx="1.5" fill="#10b981"/>
+          <rect x="41" y="33" width="6" height="21" rx="1.5" fill="#6366f1"/>
+        </svg>
       </div>
-      <h1 class="text-xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Código de Verificação</h1>
-      <p class="text-xs text-slate-500 dark:text-slate-400">Insira o código de 6 dígitos enviado para o seu e-mail</p>
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 tracking-tight">Código de Verificação</h1>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Insira o código de 6 dígitos enviado para o seu e-mail</p>
     </div>
 
     <form method="POST" class="space-y-4">
@@ -53,18 +59,20 @@
                name="codigo" 
                id="id_codigo" 
                maxlength="6" 
+               inputmode="numeric"
+               autocomplete="one-time-code"
                required 
                placeholder="123456" 
-               class="w-full text-center tracking-widest text-lg font-bold px-3.5 py-2.5 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
+               class="w-full text-center tracking-[0.35em] text-lg font-bold px-4 py-3 bg-slate-50 dark:bg-slate-700/60 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition shadow-sm">
       </div>
 
       <button type="submit" 
-              class="w-full bg-[#4338ca] hover:bg-[#3730a3] text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition shadow-md shadow-indigo-600/20 active:scale-[0.98] mt-2">
+              class="w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-700 hover:to-indigo-600 text-white text-xs sm:text-sm font-semibold py-3 rounded-xl transition shadow-md shadow-indigo-600/25 active:scale-[0.98] mt-2">
         Validar Código
       </button>
     </form>
 
-    <div class="text-center pt-2 border-t border-slate-100 dark:border-slate-700/80">
+    <div class="text-center pt-3 border-t border-slate-100 dark:border-slate-700/80">
       <p class="text-xs text-slate-500 dark:text-slate-400">
         Não recebeu o código? 
         <a href="{% url 'esqueci_senha' %}" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">Solicitar novo código</a>
@@ -73,6 +81,7 @@
 
   </div>
 
+  <!-- Botão de Alternância de Tema Claro / Escuro (Posição original abaixo do card) -->
   <div class="mt-6">
     <button type="button" 
             onclick="alternarTema()" 
